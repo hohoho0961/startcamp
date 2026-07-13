@@ -345,7 +345,7 @@
             document.getElementById('plan-result').classList.remove('hidden');
         }
 
-        // --- 5. Particle Canvas Background Effect ---
+        // --- 5. Particle Canvas Background Effect (Speed Lines) ---
         const canvas = document.getElementById('particleCanvas');
         const ctx = canvas.getContext('2d');
         let particlesArray = [];
@@ -354,46 +354,58 @@
             canvas.width = window.innerWidth;
             canvas.height = window.innerHeight;
             particlesArray = [];
-            const numberOfParticles = Math.floor((canvas.width * canvas.height) / 15000); // Responsive amount
+            // 선 형태이므로 너무 많지 않게 갯수 조절
+            const numberOfParticles = Math.floor((canvas.width * canvas.height) / 25000); 
             
             for (let i = 0; i < numberOfParticles; i++) {
-                let size = Math.random() * 2 + 0.5;
-                let x = Math.random() * innerWidth;
-                let y = Math.random() * innerHeight;
-                let directionX = (Math.random() - 0.5) * 0.5;
-                let directionY = (Math.random() - 0.5) * 0.5;
-                let color = Math.random() > 0.8 ? '#D4FF00' : 'rgba(255, 255, 255, 0.4)';
-                particlesArray.push(new Particle(x, y, directionX, directionY, size, color));
+                particlesArray.push(new Particle());
             }
         }
 
         class Particle {
-            constructor(x, y, directionX, directionY, size, color) {
-                this.x = x;
-                this.y = y;
-                this.directionX = directionX;
-                this.directionY = directionY;
-                this.size = size;
-                this.color = color;
+            constructor() {
+                this.reset();
+                // 초기 화면 로드 시 화면 전체에 고르게 분포시키기 위함
+                this.x = Math.random() * canvas.width; 
             }
+            
+            reset() {
+                this.x = canvas.width + Math.random() * 500; // 화면 오른쪽 밖에서 생성
+                this.y = Math.random() * canvas.height; // 무작위 높이
+                this.speed = Math.random() * 4 + 2; // 이동 속도 (질주하는 느낌)
+                this.length = Math.random() * 80 + 20; // 선의 길이 (궤적)
+                this.opacity = Math.random() * 0.4 + 0.1; // 투명도
+                this.color = Math.random() > 0.85 ? '#D4FF00' : '#ffffff'; // 15% 확률로 네온 라임색
+                this.thickness = Math.random() > 0.8 ? 2 : 1; // 굵기
+            }
+
             draw() {
                 ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
-                ctx.fillStyle = this.color;
-                ctx.fill();
+                ctx.moveTo(this.x, this.y);
+                // 가로로 긴 선 긋기
+                ctx.lineTo(this.x + this.length, this.y); 
+                ctx.strokeStyle = this.color;
+                ctx.globalAlpha = this.opacity;
+                ctx.lineWidth = this.thickness;
+                ctx.lineCap = 'round'; // 선 끝을 둥글게 처리
+                ctx.stroke();
+                ctx.globalAlpha = 1.0;
             }
+
             update() {
-                if (this.x > canvas.width || this.x < 0) { this.directionX = -this.directionX; }
-                if (this.y > canvas.height || this.y < 0) { this.directionY = -this.directionY; }
-                this.x += this.directionX;
-                this.y += this.directionY;
+                this.x -= this.speed; // 오른쪽에서 왼쪽으로 이동 (달리는 풍경 효과)
+                
+                // 화면 왼쪽 밖으로 완전히 나가면 다시 오른쪽에서 생성 (재활용)
+                if (this.x + this.length < 0) { 
+                    this.reset();
+                }
                 this.draw();
             }
         }
 
         function animateParticles() {
             requestAnimationFrame(animateParticles);
-            ctx.clearRect(0, 0, innerWidth, innerHeight);
+            ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
             for (let i = 0; i < particlesArray.length; i++) {
                 particlesArray[i].update();
             }
