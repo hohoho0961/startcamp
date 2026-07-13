@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PACE - 어제보다 한 걸음 더, 나만의 페이스로</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        charcoal: {
+                            DEFAULT: '#121212',
+                            light: '#1F1F1F',
+                            lighter: '#2D2D2D',
+                        },
+                        neonLime: {
+                            DEFAULT: '#D4FF00',
+                            glow: 'rgba(212, 255, 0, 0.4)',
+                            dark: '#A6C800'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Pretendard', 'Inter', 'Noto Sans KR', 'sans-serif'],
+                        archivo: ['Archivo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts: Archivo (Sporty bold) & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,300..900;1,300..900&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons UMD -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Pretendard Fallback WebFont */
+        @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css");
+
+        body {
+            font-family: 'Pretendard', 'Inter', 'Noto Sans KR', sans-serif;
+            background-color: #121212;
+            color: #E0E0E0;
+            overflow-x: hidden;
+        }
+
+        /* Custom Neon Glow Utilities */
+        .neon-glow {
+            text-shadow: 0 0 15px rgba(212, 255, 0, 0.6);
+        }
+        .neon-border {
+            box-shadow: 0 0 15px rgba(212, 255, 0, 0.2);
+            border: 1px solid rgba(212, 255, 0, 0.4);
+        }
+        .neon-border-glowing {
+            box-shadow: 0 0 25px rgba(212, 255, 0, 0.4);
+            border: 2px solid rgba(212, 255, 0, 1);
+        }
+        .neon-button-glow:hover {
+            box-shadow: 0 0 20px rgba(212, 255, 0, 0.8);
+        }
+        
+        /* Smooth Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #121212;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2D2D2D;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4FF00;
+        }
+    </style>
+</head>
+<body class="selection:bg-neonLime selection:text-charcoal">
+
+    <!-- Toast Notification (Replacement for alert) -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-charcoal-lighter border border-neonLime/30 text-white px-6 py-4 rounded-xl shadow-2xl flex items-center gap-3">
+            <div class="w-2 h-2 rounded-full bg-neonLime animate-ping"></div>
+            <span id="toast-message" class="text-sm font-medium">성공적으로 반영되었습니다!</span>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header class="fixed top-0 left-0 w-full z-40 bg-charcoal/80 backdrop-blur-md border-b border-white/5">
+        <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#" class="font-archivo text-2xl font-black tracking-tighter text-white flex items-center gap-2">
+                <span class="text-neonLime italic">PACE</span><span class="text-white">.</span>
+            </a>
+            
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium tracking-wide text-white/70">
+                <a href="#empathy" class="hover:text-neonLime transition-colors">망설이는 당신에게</a>
+                <a href="#charms" class="hover:text-neonLime transition-colors">러닝의 매력</a>
+                <a href="#tracker" class="hover:text-neonLime transition-colors">성장 시뮬레이터</a>
+                <a href="#planner" class="hover:text-neonLime transition-colors">나만의 플래너</a>
+            </nav>
+
+            <div>
+                <a href="#planner" class="bg-neonLime text-charcoal font-bold px-5 py-2.5 rounded-full text-xs tracking-wider uppercase transition-all duration-300 neon-button-glow hover:scale-105 inline-block">
+                    시작 가이드 받기
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. Hero Section -->
+    <section class="relative min-h-screen pt-20 flex items-center justify-center overflow-hidden bg-gradient-to-b from-charcoal to-charcoal-light">
+        <!-- Abstract running track line background graphic -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+            <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <path d="M-100,200 Q400,600 900,100 T1900,400" fill="none" stroke="#D4FF00" stroke-width="6" stroke-dasharray="10, 15" />
+                <path d="M-50,250 Q450,650 950,150 T1950,450" fill="none" stroke="#D4FF00" stroke-width="2" />
+                <path d="M-150,150 Q350,550 850,50 T1850,350" fill="none" stroke="#ffffff" stroke-width="1" />
+            </svg>
+        </div>
+
+        <!-- Glowing radial backdrop -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-neonLime/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-6 text-center py-20">
+            <!-- Badge -->
+            <div class="inline-flex items-center gap-2 bg-charcoal-light/80 border border-white/10 px-4 py-2 rounded-full mb-8 backdrop-blur-sm animate-pulse">
+                <span class="w-2 h-2 rounded-full bg-neonLime"></span>
+                <span class="text-xs font-semibold uppercase tracking-widest text-white/90 font-archivo">Brand New Routine</span>
+            </div>
+
+            <!-- Catchphrase -->
+            <h1 class="font-archivo text-5xl md:text-8xl font-black tracking-tighter text-white mb-6 uppercase leading-none">
+                RUN YOUR <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-neonLime to-white neon-glow italic">OWN PACE</span>
+            </h1>
+            
+            <p class="text-lg md:text-2xl text-white/80 font-medium max-w-2xl mx-auto mb-12 leading-relaxed">
+                "어제보다 한 걸음 더, <span class="text-neonLime font-semibold underline underline-offset-4">나만의 페이스로</span>"
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#empathy" class="w-full sm:w-auto bg-neonLime text-charcoal font-extrabold px-8 py-4 rounded-xl tracking-wide transition-all duration-300 neon-button-glow hover:scale-105 text-center flex items-center justify-center gap-2">
+                    시작이 두려운 당신에게 <i data-lucide="arrow-down-right" class="w-5 h-5"></i>
+                </a>
+                <a href="#tracker" class="w-full sm:w-auto bg-white/5 border border-white/15 hover:bg-white/10 text-white font-semibold px-8 py-4 rounded-xl tracking-wide transition-colors duration-300 text-center">
+                    나의 성장 기록 시뮬레이션
+                </a>
+            </div>
+
+            <!-- Subtle Metrics -->
+            <div class="grid grid-cols-3 gap-4 max-w-xl mx-auto mt-20 pt-10 border-t border-white/10">
+                <div class="text-center">
+                    <div class="font-archivo text-2xl md:text-3xl font-black text-neonLime italic">01. STEP</div>
+                    <div class="text-xs text-white/50 mt-1">오늘 한 걸음</div>
+                </div>
+                <div class="text-center border-x border-white/10">
+                    <div class="font-archivo text-2xl md:text-3xl font-black text-white italic">5:30/km</div>
+                    <div class="text-xs text-white/50 mt-1">이상적인 페이스</div>
+                </div>
+                <div class="text-center">
+                    <div class="font-archivo text-2xl md:text-3xl font-black text-neonLime italic">30 DAYS</div>
+                    <div class="text-xs text-white/50 mt-1">습관의 완성</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Empathy Section (달리기를 망설이는 당신에게) -->
+    <section id="empathy" class="py-24 md:py-32 bg-charcoal border-t border-white/5">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid md:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Content: Headline and message -->
+                <div class="md:col-span-5 space-y-6">
+                    <div class="inline-block px-3 py-1 bg-neonLime/10 border border-neonLime/30 text-neonLime text-xs font-semibold uppercase tracking-wider rounded">
+                        STEP 01. EMPATHY
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-white tracking-tight leading-tight">
+                        달리기를 망설이는<br>
+                        <span class="text-neonLime">당신에게</span> 질문합니다.
+                    </h2>
+                    <p class="text-white/60 leading-relaxed text-base">
+                        달리기를 시작하고 싶지만 두려운 마음이 더 크신가요? 숨이 차는 고통, 다치진 않을까 하는 걱정, 꾸준히 하지 못할까 하는 의심. 모두가 처음에는 같은 자리에서 망설였습니다.
+                    </p>
+                    <p class="text-white/80 font-medium text-base">
+                        하지만 달리기는 남과의 경쟁이 아닙니다. 오늘의 주인공은 오직 당신의 페이스뿐입니다.
+                    </p>
+                </div>
+
+                <!-- Right Content: Accordion/Cards for common worries -->
+                <div class="md:col-span-7 space-y-4">
+                    <!-- Card 1 -->
+                    <div class="bg-charcoal-light border border-white/5 rounded-2xl p-6 hover:border-neonLime/30 transition-all duration-300">
+                        <div class="flex gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-neonLime/10 flex items-center justify-center shrink-0">
+                                <i data-lucide="wind" class="w-5 h-5 text-neonLime"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-white mb-2">"숨이 너무 차고 심장이 터질 것 같아요"</h3>
+                                <p class="text-sm text-white/60 leading-relaxed">
+                                    처음부터 달릴 필요는 없습니다. 빠른 걸음과 가벼운 조깅을 번갈아 가며 하는 '런-워크(Run-Walk)' 패턴으로 시작하면, 신체가 부드럽게 적응해 나갑니다.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="bg-charcoal-light border border-white/5 rounded-2xl p-6 hover:border-neonLime/30 transition-all duration-300">
+                        <div class="flex gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-neonLime/10 flex items-center justify-center shrink-0">
+                                <i data-lucide="clock" class="w-5 h-5 text-neonLime"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-white mb-2">"매일 달리기를 지속할 자신이 없어요"</h3>
+                                <p class="text-sm text-white/60 leading-relaxed">
+                                    완벽주의는 러닝의 가장 큰 적입니다. 주 3일, 하루 15분도 충분히 위대합니다. 거창한 약속 대신 작은 일상의 조각을 맞추며 습관의 루틴을 설계하세요.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="bg-charcoal-light border border-white/5 rounded-2xl p-6 hover:border-neonLime/30 transition-all duration-300">
+                        <div class="flex gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-neonLime/10 flex items-center justify-center shrink-0">
+                                <i data-lucide="shield-alert" class="w-5 h-5 text-neonLime"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-white mb-2">"무릎이나 관절이 나빠질까 무서워요"</h3>
+                                <p class="text-sm text-white/60 leading-relaxed">
+                                    가장 푹신하고 발에 잘 맞는 전용 러닝화 한 켤레로 충분히 부상을 막을 수 있습니다. 오히려 규칙적인 저강도 러닝은 무릎 주변 근육과 인대를 튼튼하게 보완해 줍니다.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Charm/Routine Section (달리기가 가져다준 개운한 루틴) -->
+    <section id="charms" class="py-24 bg-charcoal-light border-y border-white/5 relative">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_bottom_right,rgba(212,255,0,0.05),transparent_40%)]"></div>
+        <div class="max-w-6xl mx-auto px-6 relative z-10">
+            
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <div class="inline-block px-3 py-1 bg-neonLime/10 border border-neonLime/30 text-neonLime text-xs font-semibold uppercase tracking-wider rounded mb-4">
+                    STEP 02. VALUE
+                </div>
+                <h2 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight">
+                    달리기가 가져다줄 <br><span class="text-neonLime">완벽하게 개운한 루틴</span>
+                </h2>
+                <p class="text-white/50 mt-4 leading-relaxed">
+                    달리고 난 직후의 땀 한 방울, 그리고 목덜미를 스쳐 가는 가을의 상쾌한 바람은 하루의 모든 피로와 정체된 마인드를 말끔히 씻어내 줍니다.
+                </p>
+            </div>
+
+            <!-- Strength Cards Grid -->
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card A -->
+                <div class="group bg-charcoal border border-white/5 rounded-3xl p-8 hover:-translate-y-2 transition-all duration-300 relative overflow-hidden">
+                    <div class="absolute -right-8 -bottom-8 w-24 h-24 bg-neonLime/5 rounded-full group-hover:scale-150 transition-transform duration-500"></div>
+                    <div class="w-12 h-12 rounded-2xl bg-neonLime text-charcoal flex items-center justify-center font-bold text-xl font-archivo mb-8">
+                        01
+                    </div>
+                    <h3 class="text-xl font-extrabold text-white mb-3 flex items-center gap-2">
+                        개운하고 선명한 아침 <i data-lucide="sunrise" class="w-5 h-5 text-neonLime"></i>
+                    </h3>
+                    <p class="text-white/60 text-sm leading-relaxed mb-6">
+                        새벽 찬 공기를 깊게 들이마시며 골목을 달려보세요. 몸속 산소가 완전히 순환되며 하루 종일 지속될 에너지와 최고의 집중력을 충전할 수 있습니다.
+                    </p>
+                    <ul class="text-xs text-white/50 space-y-2">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-neonLime"></i> 도파민 분비로 인한 활력 제공</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-neonLime"></i> 신진대사 향상 및 개운한 기분</li>
+                    </ul>
+                </div>
+
+                <!-- Card B -->
+                <div class="group bg-charcoal border border-white/5 rounded-3xl p-8 hover:-translate-y-2 transition-all duration-300 relative overflow-hidden">
+                    <div class="absolute -right-8 -bottom-8 w-24 h-24 bg-neonLime/5 rounded-full group-hover:scale-150 transition-transform duration-500"></div>
+                    <div class="w-12 h-12 rounded-2xl bg-neonLime text-charcoal flex items-center justify-center font-bold text-xl font-archivo mb-8">
+                        02
+                    </div>
+                    <h3 class="text-xl font-extrabold text-white mb-3 flex items-center gap-2">
+                        나에게만 침잠하는 고요 <i data-lucide="headphones" class="w-5 h-5 text-neonLime"></i>
+                    </h3>
+                    <p class="text-white/60 text-sm leading-relaxed mb-6">
+                        복잡한 알림음과 단절된 완벽한 나만의 공간. 내 운동화가 지면을 딛는 규칙적인 소리와 거친 호흡 소리에 집중하며 마주하는 명상의 세계입니다.
+                    </p>
+                    <ul class="text-xs text-white/50 space-y-2">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-neonLime"></i> 스트레스 호르몬인 코르티솔 감소</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-neonLime"></i> 하루를 차분하게 정리하는 메타인지</li>
+                    </ul>
+                </div>
+
+                <!-- Card C -->
+                <div class="group bg-charcoal border border-white/5 rounded-3xl p-8 hover:-translate-y-2 transition-all duration-300 relative overflow-hidden">
+                    <div class="absolute -right-8 -bottom-8 w-24 h-24 bg-neonLime/5 rounded-full group-hover:scale-150 transition-transform duration-500"></div>
+                    <div class="w-12 h-12 rounded-2xl bg-neonLime text-charcoal flex items-center justify-center font-bold text-xl font-archivo mb-8">
+                        03
+                    </div>
+                    <h3 class="text-xl font-extrabold text-white mb-3 flex items-center gap-2">
+                        성취감이 가득한 일상 <i data-lucide="trending-up" class="w-5 h-5 text-neonLime"></i>
+                    </h3>
+                    <p class="text-white/60 text-sm leading-relaxed mb-6">
+                        누가 대신해 줄 수 없는, 오직 내 발걸음으로 그려낸 정직한 데이터. 매일 단 5초씩 단축되는 페이스를 보며 주도적인 삶의 짜릿한 지배력을 되찾게 됩니다.
+                    </p>
+                    <ul class="text-xs text-white/50 space-y-2">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-neonLime"></i> 직관적인 수치 증가로 성취감 고취</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-neonLime"></i> 자아존중감 및 내적 자신감 강화</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 4. Interactive Growth Simulator (매일 조금씩 단축되는 성장 기록) -->
+    <section id="tracker" class="py-24 bg-charcoal">
+        <div class="max-w-6xl mx-auto px-6">
+            
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Details & Controller -->
+                <div class="lg:col-span-5 space-y-8">
+                    <div class="space-y-4">
+                        <div class="inline-block px-3 py-1 bg-neonLime/10 border border-neonLime/30 text-neonLime text-xs font-semibold uppercase tracking-wider rounded">
+                            STEP 03. PRACTICE
+                        </div>
+                        <h2 class="text-3xl md:text-4xl font-extrabold text-white tracking-tight">
+                            어제보다 성장하는 <br><span class="text-neonLime">기록의 기쁨을 체험하세요</span>
+                        </h2>
+                        <p class="text-white/60 text-sm leading-relaxed">
+                            연습 일수가 누적될수록 달리기가 더 가벼워집니다. <br>
+                            임의의 데이터를 추가하여 점진적으로 상승하는 페이스 곡선과 누적 성장의 성취감을 직관적으로 가상 체험해보세요.
+                        </p>
+                    </div>
+
+                    <!-- Custom Form to log dynamic runs -->
+                    <div class="bg-charcoal-light border border-white/5 p-6 rounded-2xl space-y-4">
+                        <h3 class="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                            <i data-lucide="plus-circle" class="w-4 h-4 text-neonLime"></i> 오늘의 가상 러닝 로그 기록
+                        </h3>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="text-[11px] text-white/50 block mb-1">거리 (km)</label>
+                                <input id="input-distance" type="number" step="0.1" value="3.5" class="w-full bg-charcoal text-white text-sm font-bold rounded-lg px-3 py-2 border border-white/10 focus:border-neonLime focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="text-[11px] text-white/50 block mb-1">시간 (분/초 - 소수점)</label>
+                                <input id="input-time" type="number" step="0.1" value="21.0" class="w-full bg-charcoal text-white text-sm font-bold rounded-lg px-3 py-2 border border-white/10 focus:border-neonLime focus:outline-none">
+                            </div>
+                        </div>
+                        <button onclick="addNewLog()" class="w-full bg-neonLime hover:bg-neonLime-dark text-charcoal font-bold py-2.5 rounded-lg text-xs tracking-wider transition-all duration-300">
+                            러닝 로그 추가하기
+                        </button>
+                    </div>
+
+                    <!-- Quick Pre-configured Logs triggers -->
+                    <div class="flex gap-2">
+                        <button onclick="resetLogsToDefault()" class="text-xs text-white/50 hover:text-white underline transition-colors flex items-center gap-1">
+                            <i data-lucide="refresh-cw" class="w-3 h-3"></i> 데이터 초기화
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Simulator Graphic -->
+                <div class="lg:col-span-7 bg-charcoal-light border border-white/10 p-6 md:p-8 rounded-3xl relative">
+                    
+                    <!-- Dashboard Metrics -->
+                    <div class="grid grid-cols-4 gap-4 mb-6">
+                        <div class="bg-charcoal p-4 rounded-2xl text-center">
+                            <div class="text-[10px] text-white/40 uppercase tracking-widest font-bold">Total RUNS</div>
+                            <div id="metric-total-runs" class="font-archivo text-xl md:text-2xl font-black text-white mt-1">4회</div>
+                        </div>
+                        <div class="bg-charcoal p-4 rounded-2xl text-center">
+                            <div class="text-[10px] text-white/40 uppercase tracking-widest font-bold">Total Distance</div>
+                            <div id="metric-total-dist" class="font-archivo text-xl md:text-2xl font-black text-neonLime mt-1">14.0km</div>
+                        </div>
+                        <div class="bg-charcoal p-4 rounded-2xl text-center">
+                            <div class="text-[10px] text-white/40 uppercase tracking-widest font-bold">Avg Pace</div>
+                            <div id="metric-avg-pace" class="font-archivo text-xl md:text-2xl font-black text-white mt-1">6'00"</div>
+                        </div>
+                        <div class="bg-charcoal p-4 rounded-2xl text-center">
+                            <div class="text-[10px] text-white/40 uppercase tracking-widest font-bold">Level</div>
+                            <div id="metric-level" class="font-archivo text-xs md:text-sm font-black text-neonLime mt-1.5 uppercase">BEGINNER</div>
+                        </div>
+                    </div>
+
+                    <!-- Visual Graph Wrapper -->
+                    <div class="relative bg-charcoal/60 rounded-2xl p-4 border border-white/5 h-64 flex flex-col justify-between">
+                        <div class="flex justify-between items-center text-[10px] text-white/40 mb-2">
+                            <span>페이스 추이 곡선 (Pace per km)</span>
+                            <span class="text-neonLime">낮을수록 빠르고 효율적임 ↓</span>
+                        </div>
+                        
+                        <!-- Dynamic SVG Chart Area -->
+                        <div class="relative w-full h-44 flex items-end">
+                            <svg id="pace-chart" class="w-full h-full" viewBox="0 0 500 150" preserveAspectRatio="none">
+                                <!-- Grid Lines -->
+                                <line x1="0" y1="37" x2="500" y2="37" stroke="rgba(255,255,255,0.05)" stroke-dasharray="2 4" />
+                                <line x1="0" y1="75" x2="500" y2="75" stroke="rgba(255,255,255,0.05)" stroke-dasharray="2 4" />
+                                <line x1="0" y1="112" x2="500" y2="112" stroke="rgba(255,255,255,0.05)" stroke-dasharray="2 4" />
+                                
+                                <!-- Glow path -->
+                                <path id="chart-glow-path" d="" fill="none" stroke="rgba(212, 255, 0, 0.15)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+                                <!-- Core trend path -->
+                                <path id="chart-path" d="" fill="none" stroke="#D4FF00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                                
+                                <!-- Floating Data Circles inside here will be dynamically rendered via JS -->
+                            </svg>
+                            <div id="chart-dots" class="absolute inset-0 pointer-events-none"></div>
+                        </div>
+
+                        <!-- Graph X-axis dates -->
+                        <div id="chart-xaxis" class="flex justify-between text-[10px] text-white/40 mt-2 px-2">
+                            <!-- Dynamically updated dates -->
+                        </div>
+                    </div>
+
+                    <!-- Real-time Run Logs list inside -->
+                    <div class="mt-6">
+                        <h4 class="text-xs font-bold text-white/60 mb-3 flex items-center gap-1.5">
+                            <i data-lucide="list" class="w-3.5 h-3.5"></i> 러닝 히스토리 피드
+                        </h4>
+                        <div id="logs-feed" class="space-y-2 max-h-32 overflow-y-auto pr-1">
+                            <!-- Dynamic runs list -->
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. CTA Section (내일 아침, 가볍게 한 걸음부터) -->
+    <section id="planner" class="py-24 bg-gradient-to-t from-charcoal-light to-charcoal border-t border-white/5 relative overflow-hidden">
+        
+        <!-- Subtle Neon Spotlights -->
+        <div class="absolute -left-32 bottom-0 w-[400px] h-[400px] bg-neonLime/5 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
+            <div class="inline-block px-3 py-1 bg-neonLime/10 border border-neonLime/30 text-neonLime text-xs font-semibold uppercase tracking-wider rounded mb-6">
+                STEP 04. CALL TO ACTION
+            </div>
+            
+            <h2 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight mb-4">
+                내일 아침, 가볍게 한 걸음부터 <br><span class="text-neonLime">시작해 볼까요?</span>
+            </h2>
+            <p class="text-white/60 text-sm md:text-base max-w-xl mx-auto mb-10 leading-relaxed">
+                처음 걷는 발걸음이 무겁게 느껴지지 않도록, 당신을 위한 초보자 맞춤형 스타터 가이드를 즉시 생성해 드립니다. 지금 아래 조건을 선택하세요.
+            </p>
+
+            <!-- Custom Setup Cards / Planner Controls -->
+            <div class="bg-charcoal-light border border-neonLime/20 p-6 md:p-8 rounded-3xl max-w-2xl mx-auto text-left space-y-6 shadow-2xl mb-12">
+                <h3 class="text-base font-bold text-white flex items-center gap-2">
+                    <i data-lucide="sliders" class="w-4 h-4 text-neonLime"></i> 맞춤형 첫 달리기 코칭 플래너
+                </h3>
+
+                <div class="space-y-4">
+                    <!-- Step Selector A -->
+                    <div>
+                        <label class="text-xs font-semibold text-white/50 block mb-2">1. 현재 당신의 체력 수준은 어떤가요?</label>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button onclick="setFitnessLevel('beginner', this)" class="level-btn active bg-neonLime text-charcoal font-bold p-3 rounded-xl text-xs text-center border border-neonLime hover:scale-[1.02] transition-all">
+                                초보자 (운동 거의 안 함)
+                            </button>
+                            <button onclick="setFitnessLevel('jogger', this)" class="level-btn bg-charcoal hover:bg-white/5 text-white p-3 rounded-xl text-xs text-center border border-white/10 hover:scale-[1.02] transition-all">
+                                걷기 매니아 (주 2~3회 산책)
+                            </button>
+                            <button onclick="setFitnessLevel('active', this)" class="level-btn bg-charcoal hover:bg-white/5 text-white p-3 rounded-xl text-xs text-center border border-white/10 hover:scale-[1.02] transition-all">
+                                액티브 (기타 스포츠 즐김)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step Selector B -->
+                    <div>
+                        <label class="text-xs font-semibold text-white/50 block mb-2">2. 하루에 투자할 수 있는 시간은요?</label>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button onclick="setTimeLevel(15, this)" class="time-btn active bg-neonLime text-charcoal font-bold p-3 rounded-xl text-xs text-center border border-neonLime hover:scale-[1.02] transition-all">
+                                가벼운 15분
+                            </button>
+                            <button onclick="setTimeLevel(25, this)" class="time-btn bg-charcoal hover:bg-white/5 text-white p-3 rounded-xl text-xs text-center border border-white/10 hover:scale-[1.02] transition-all">
+                                충분한 25분
+                            </button>
+                            <button onclick="setTimeLevel(40, this)" class="time-btn bg-charcoal hover:bg-white/5 text-white p-3 rounded-xl text-xs text-center border border-white/10 hover:scale-[1.02] transition-all">
+                                강렬한 40분
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-4 border-t border-white/15">
+                    <button onclick="generateCustomPlan()" class="w-full bg-neonLime text-charcoal font-extrabold py-4 rounded-xl text-sm tracking-widest transition-all duration-300 neon-button-glow hover:scale-105 flex items-center justify-center gap-2">
+                        <i data-lucide="zap" class="w-4 h-4"></i> 나만의 러닝 플랜 레시피 생성하기
+                    </button>
+                </div>
+
+                <!-- Generated Plan Output (Hidden initially, shown after click) -->
+                <div id="plan-output" class="hidden bg-charcoal rounded-2xl p-5 border border-white/10 space-y-4 animate-fadeIn">
+                    <div class="flex items-center justify-between border-b border-white/5 pb-3">
+                        <span class="text-xs font-bold text-neonLime uppercase tracking-wider flex items-center gap-1.5">
+                            <i data-lucide="award" class="w-4 h-4"></i> 추천 레시피 도착!
+                        </span>
+                        <span id="plan-badge" class="bg-white/10 text-white text-[10px] px-2 py-0.5 rounded font-bold uppercase tracking-widest">
+                            초보자용 15분 코스
+                        </span>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div class="flex items-start gap-3">
+                            <span class="w-5 h-5 rounded-full bg-neonLime/10 text-neonLime text-xs flex items-center justify-center font-bold shrink-0 mt-0.5">1</span>
+                            <div>
+                                <p class="text-sm font-bold text-white" id="plan-step-1">가벼운 워밍업 (3분)</p>
+                                <p class="text-xs text-white/50" id="plan-desc-1">천천히 걸으며 발목과 무릎 관절을 부드럽게 깨우기</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="w-5 h-5 rounded-full bg-neonLime/10 text-neonLime text-xs flex items-center justify-center font-bold shrink-0 mt-0.5">2</span>
+                            <div>
+                                <p class="text-sm font-bold text-white" id="plan-step-2">런-워크 교차 인터벌 (10분)</p>
+                                <p class="text-xs text-white/50" id="plan-desc-2">1분 가벼운 조깅 후 2분 힘차게 걷기를 반복</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="w-5 h-5 rounded-full bg-neonLime/10 text-neonLime text-xs flex items-center justify-center font-bold shrink-0 mt-0.5">3</span>
+                            <div>
+                                <p class="text-sm font-bold text-white" id="plan-step-3">쿨다운 걷기 (2분)</p>
+                                <p class="text-xs text-white/50" id="plan-desc-3">심박수를 정돈하며 다리 전체를 천천히 스트레칭</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-neonLime/5 p-3 rounded-xl border border-neonLime/10 flex items-center justify-between">
+                        <span class="text-[11px] text-white/60">💡 첫 발걸음을 딛을 준비가 되셨나요?</span>
+                        <button onclick="copyPlanToClipboard()" class="text-xs text-neonLime font-bold flex items-center gap-1 hover:underline">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i> 플랜 복사하기
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 6. Footer -->
+    <footer class="bg-charcoal border-t border-white/5 py-12 text-white/40">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-2">
+                <span class="font-archivo text-xl font-black text-white italic">PACE<span class="text-neonLime">.</span></span>
+                <span class="text-xs border-l border-white/10 pl-2">어제보다 한 걸음 더, 나만의 페이스로</span>
+            </div>
+            
+            <div class="text-xs text-center md:text-right">
+                <p>&copy; 2026 PACE Project. All rights reserved.</p>
+                <p class="mt-1">Designed for beginner runners to gain their own speed and routine.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Logic Execution Script -->
+    <script>
+        // Default Mock Running Data State
+        let runningLogs = [
+            { day: 1, date: '07/04', distance: 2.0, time: 14.0, pace: '7\'00"' },
+            { day: 2, date: '07/06', distance: 2.5, time: 16.5, pace: '6\'36"' },
+            { day: 3, date: '07/08', distance: 3.0, time: 18.0, pace: '6\'00"' },
+            { day: 4, date: '07/10', distance: 3.5, time: 20.3, pace: '5\'48"' }
+        ];
+
+        // Planner Configuration state
+        let selectedFitness = 'beginner';
+        let selectedTime = 15;
+
+        window.onload = function() {
+            // Initialize Lucide Icons
+            lucide.createIcons();
+            
+            // Render default chart and metrics
+            updateChartAndMetrics();
+        };
+
+        // --- CUSTOM TOAST NOTIFICATION ---
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.innerText = message;
+            
+            // Show toast
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+            
+            // Hide after 3 seconds
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // --- RUNNING SIMULATOR GRAPH LOGIC ---
+        function updateChartAndMetrics() {
+            // 1. Calculate Metrics
+            const totalRuns = runningLogs.length;
+            const totalDist = runningLogs.reduce((acc, log) => acc + log.distance, 0).toFixed(1);
+            
+            // Calculate total seconds to find exact average pace
+            let totalSeconds = 0;
+            runningLogs.forEach(log => {
+                // Parse pace "M'S\""
+                const parts = log.pace.split('\'');
+                const min = parseInt(parts[0]);
+                const sec = parseInt(parts[1].replace('"', ''));
+                totalSeconds += (min * 60 + sec);
+            });
+            
+            const avgSecondsPerRun = totalSeconds / totalRuns;
+            const avgMin = Math.floor(avgSecondsPerRun / 60);
+            const avgSec = Math.round(avgSecondsPerRun % 60);
+            const avgPaceStr = `${avgMin}'${avgSec.toString().padStart(2, '0')}"`;
+
+            // Update level badge based on total distance
+            let levelStr = "BEGINNER";
+            if (totalDist > 25) levelStr = "CHALLENGER";
+            else if (totalDist > 15) levelStr = "ROOKIE";
+
+            // Update DOM metrics
+            document.getElementById('metric-total-runs').innerText = `${totalRuns}회`;
+            document.getElementById('metric-total-dist').innerText = `${totalDist}km`;
+            document.getElementById('metric-avg-pace').innerText = avgPaceStr;
+            document.getElementById('metric-level').innerText = levelStr;
+
+            // 2. Render SVG Graph Line
+            const svgWidth = 500;
+            const svgHeight = 150;
+            const chartPath = document.getElementById('chart-path');
+            const chartGlowPath = document.getElementById('chart-glow-path');
+            const chartDots = document.getElementById('chart-dots');
+            const chartXaxis = document.getElementById('chart-xaxis');
+
+            chartDots.innerHTML = '';
+            chartXaxis.innerHTML = '';
+
+            if (runningLogs.length < 2) return;
+
+            // Map paces to coordinates
+            // High pace (e.g., 7'00" = 420s) -> Lower Y coordinate visually (drawn higher up)
+            // Low pace (e.g., 5'00" = 300s) -> Higher Y coordinate visually (drawn higher up / faster)
+            // Standard runner pace range map: 7.5 min (worse/bottom) to 4.5 min (better/top)
+            const maxSeconds = 480; // 8'00"
+            const minSeconds = 270; // 4'30"
+            const secondsRange = maxSeconds - minSeconds;
+
+            let points = [];
+            const stepX = svgWidth / (runningLogs.length - 1);
+
+            runningLogs.forEach((log, index) => {
+                const parts = log.pace.split('\'');
+                const min = parseInt(parts[0]);
+                const sec = parseInt(parts[1].replace('"', ''));
+                const seconds = min * 60 + sec;
+
+                // Clamp seconds
+                const clampedSec = Math.max(minSeconds, Math.min(maxSeconds, seconds));
+                
+                // SVG Y scale (Inverted because SVG Y=0 is top)
+                // Lower seconds = better/faster pace = drawn closer to Y=15 (top)
+                const ratio = (clampedSec - minSeconds) / secondsRange; // 0 to 1
+                const y = 15 + ratio * (svgHeight - 40); // Leave some margin
+                const x = index * stepX;
+
+                points.push({ x, y, label: log.pace, date: log.date });
+            });
+
+            // Construct Path string
+            let dStr = `M ${points[0].x} ${points[0].y}`;
+            for (let i = 1; i < points.length; i++) {
+                // Bezier curve control points
+                const cpX1 = points[i-1].x + stepX / 2;
+                const cpY1 = points[i-1].y;
+                const cpX2 = points[i].x - stepX / 2;
+                const cpY2 = points[i].y;
+                dStr += ` C ${cpX1} ${cpY1}, ${cpX2} ${cpY2}, ${points[i].x} ${points[i].y}`;
+            }
+
+            chartPath.setAttribute('d', dStr);
+            chartGlowPath.setAttribute('d', dStr);
+
+            // Draw interaction dots & update X-axis
+            points.forEach((pt, index) => {
+                // Create SVG dot visually via absolute html overlay in chart-dots
+                const dotPercentLeft = (pt.x / svgWidth) * 100;
+                const dotPercentTop = (pt.y / svgHeight) * 100;
+
+                const dot = document.createElement('div');
+                dot.className = `absolute w-3.5 h-3.5 rounded-full bg-neonLime border-2 border-charcoal -ml-1.5 -mt-1.5 cursor-pointer transition-transform hover:scale-150`;
+                dot.style.left = `${dotPercentLeft}%`;
+                dot.style.top = `${dotPercentTop}%`;
+                dot.setAttribute('title', `Pace: ${pt.label}`);
+                chartDots.appendChild(dot);
+
+                // Add date text below on X-axis
+                const xLabel = document.createElement('span');
+                xLabel.innerText = pt.date;
+                chartXaxis.appendChild(xLabel);
+            });
+        }
+
+        function addNewLog() {
+            const distanceInput = document.getElementById('input-distance');
+            const timeInput = document.getElementById('input-time');
+
+            const distVal = parseFloat(distanceInput.value);
+            const timeVal = parseFloat(timeInput.value);
+
+            if (isNaN(distVal) || distVal <= 0 || isNaN(timeVal) || timeVal <= 0) {
+                showToast('올바른 거리와 시간을 입력해주세요.');
+                return;
+            }
+
+            // Calculate pace in min/sec per km
+            const decimalPace = timeVal / distVal; // min per km
+            const mins = Math.floor(decimalPace);
+            const secs = Math.round((decimalPace - mins) * 60);
+            const formattedPace = `${mins}'${secs.toString().padStart(2, '0')}"`;
+
+            // Get next date
+            const lastLog = runningLogs[runningLogs.length - 1];
+            const nextDay = lastLog ? lastLog.day + 1 : 1;
+            
+            // Quick mock incremental dates
+            const dateObj = new Date();
+            dateObj.setDate(dateObj.getDate() + nextDay);
+            const formattedDate = `${(dateObj.getMonth() + 1).toString().padStart(2, '0')}/${dateObj.getDate().toString().padStart(2, '0')}`;
+
+            // Add to array
+            runningLogs.push({
+                day: nextDay,
+                date: formattedDate,
+                distance: distVal,
+                time: timeVal,
+                pace: formattedPace
+            });
+
+            // Update DOM & Charts
+            updateChartAndMetrics();
+            
+            // Reset input fields slightly for gamified simulation feel
+            distanceInput.value = (distVal + 0.5).toFixed(1);
+            timeInput.value = (timeVal + 2.5).toFixed(1);
+
+            showToast('새로운 러닝 로그가 완벽하게 추가되었습니다!');
+            renderHistoryList();
+        }
+
+        function renderHistoryList() {
+            const feed = document.getElementById('logs-feed');
+            feed.innerHTML = '';
+            
+            // Render logs in reverse order (newest first)
+            [...runningLogs].reverse().forEach(log => {
+                const div = document.createElement('div');
+                div.className = "flex items-center justify-between bg-charcoal p-3 rounded-xl border border-white/5 text-xs text-white/80 hover:border-white/10 transition-colors";
+                div.innerHTML = `
+                    <div class="flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-neonLime"></span>
+                        <span class="font-bold text-white">${log.date} RUN</span>
+                        <span class="text-white/40">(${log.day}일차 습관)</span>
+                    </div>
+                    <div class="flex items-center gap-4 font-archivo">
+                        <div>거리: <strong class="text-white">${log.distance}km</strong></div>
+                        <div>시간: <strong class="text-white">${log.time}분</strong></div>
+                        <div class="text-neonLime font-bold">페이스: ${log.pace}</div>
+                    </div>
+                `;
+                feed.appendChild(div);
+            });
+        }
+
+        function resetLogsToDefault() {
+            runningLogs = [
+                { day: 1, date: '07/04', distance: 2.0, time: 14.0, pace: '7\'00"' },
+                { day: 2, date: '07/06', distance: 2.5, time: 16.5, pace: '6\'36"' },
+                { day: 3, date: '07/08', distance: 3.0, time: 18.0, pace: '6\'00"' },
+                { day: 4, date: '07/10', distance: 3.5, time: 20.3, pace: '5\'48"' }
+            ];
+            
+            document.getElementById('input-distance').value = "3.5";
+            document.getElementById('input-time').value = "21.0";
+            
+            updateChartAndMetrics();
+            renderHistoryList();
+            showToast('데이터가 초기 구성으로 복구되었습니다.');
+        }
+
+        // Initialize history lists initially too
+        renderHistoryList();
+
+
+        // --- COACHING PLANNER LOGIC ---
+        function setFitnessLevel(level, element) {
+            selectedFitness = level;
+            
+            // Toggle active classes on Level buttons
+            document.querySelectorAll('.level-btn').forEach(btn => {
+                btn.classList.remove('bg-neonLime', 'text-charcoal', 'font-bold', 'border-neonLime');
+                btn.classList.add('bg-charcoal', 'text-white', 'border-white/10');
+            });
+            
+            element.classList.remove('bg-charcoal', 'text-white', 'border-white/10');
+            element.classList.add('bg-neonLime', 'text-charcoal', 'font-bold', 'border-neonLime');
+        }
+
+        function setTimeLevel(minutes, element) {
+            selectedTime = minutes;
+            
+            // Toggle active classes on Time buttons
+            document.querySelectorAll('.time-btn').forEach(btn => {
+                btn.classList.remove('bg-neonLime', 'text-charcoal', 'font-bold', 'border-neonLime');
+                btn.classList.add('bg-charcoal', 'text-white', 'border-white/10');
+            });
+            
+            element.classList.remove('bg-charcoal', 'text-white', 'border-white/10');
+            element.classList.add('bg-neonLime', 'text-charcoal', 'font-bold', 'border-neonLime');
+        }
+
+        function generateCustomPlan() {
+            const planOutput = document.getElementById('plan-output');
+            const planBadge = document.getElementById('plan-badge');
+            
+            const step1Title = document.getElementById('plan-step-1');
+            const step1Desc = document.getElementById('plan-desc-1');
+            
+            const step2Title = document.getElementById('plan-step-2');
+            const step2Desc = document.getElementById('plan-desc-2');
+            
+            const step3Title = document.getElementById('plan-step-3');
+            const step3Desc = document.getElementById('plan-desc-3');
+
+            // 1. Plan custom definitions based on selected options
+            let typeLabel = "초보자";
+            if (selectedFitness === 'jogger') typeLabel = "액티브 스타터";
+            if (selectedFitness === 'active') typeLabel = "스포티 러너";
+
+            planBadge.innerText = `${typeLabel}용 ${selectedTime}분 코스`;
+
+            // 워밍업 & 쿨다운 타임 분배
+            const warmUpTime = selectedTime > 30 ? 5 : 3;
+            const coolDownTime = selectedTime > 30 ? 5 : 2;
+            const mainTime = selectedTime - warmUpTime - coolDownTime;
+
+            step1Title.innerText = `가벼운 워밍업 걷기 (${warmUpTime}분)`;
+            step3Title.innerText = `심호흡 및 스트레칭 쿨다운 (${coolDownTime}분)`;
+
+            if (selectedFitness === 'beginner') {
+                step1Desc.innerText = "가장 느린 보폭으로 천천히 걸으며 발목과 종아리 근육에 열감을 공급합니다.";
+                step2Title.innerText = `초저강도 런-워크 훈련 (${mainTime}분)`;
+                step2Desc.innerText = `1분 동안 아주 가벼운 조깅 페이스로 달린 후, 2분간 숨을 정돈하며 힘차게 걷는 세션을 반복하세요.`;
+                step3Desc.innerText = "다리의 피로 물질 축적을 방지하기 위해 정적 스트레칭으로 긴장을 풀어주세요.";
+            } else if (selectedFitness === 'jogger') {
+                step1Desc.innerText = "조금 템포 있는 걸음걸이로 전신에 관절 윤활액이 흐르도록 걷습니다.";
+                step2Title.innerText = `이지 러닝 리듬 세션 (${mainTime}분)`;
+                step2Desc.innerText = `2분 부드럽게 대화할 수 있는 속도로 달리다가 1분은 숨을 고르는 쾌적한 에어로빅 템포를 지향하세요.`;
+                step3Desc.innerText = "골반 주변 굴곡근과 허벅지 앞쪽을 넓게 펴주며 심박수를 분당 100회 이하로 내립니다.";
+            } else {
+                step1Desc.innerText = "가벼운 조깅 수준으로 신체 온도를 활기차게 높여줍니다.";
+                step2Title.innerText = `빌드업 템포런 세션 (${mainTime}분)`;
+                step2Desc.innerText = `초반 50% 페이스로 시작하여 마지막 3분은 당신의 80% 심박수에 도달하도록 부드럽게 빌드업합니다.`;
+                step3Desc.innerText = "심장보다 다리가 무겁지 않도록 무릎을 높여 가볍게 정리 걸음을 완성합니다.";
+            }
+
+            // Reveal plan block smoothly
+            planOutput.classList.remove('hidden');
+            planOutput.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            
+            showToast('맞춤형 플랜 레시피가 정상적으로 업데이트되었습니다.');
+        }
+
+        function copyPlanToClipboard() {
+            const badge = document.getElementById('plan-badge').innerText;
+            const s1 = document.getElementById('plan-step-1').innerText + " - " + document.getElementById('plan-desc-1').innerText;
+            const s2 = document.getElementById('plan-step-2').innerText + " - " + document.getElementById('plan-desc-2').innerText;
+            const s3 = document.getElementById('plan-step-3').innerText + " - " + document.getElementById('plan-desc-3').innerText;
+
+            const fullText = `[PACE 나만의 맞춤형 러닝 플랜]\n구분: ${badge}\n\n1단계: ${s1}\n2단계: ${s2}\n3단계: ${s3}\n\nPACE와 함께 어제보다 한 걸음 더!`;
+
+            // Clipboard Action
+            const el = document.createElement('textarea');
+            el.value = fullText;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+
+            showToast('플랜이 클립보드에 복사되었습니다! 소중한 나에게 공유해보세요.');
+        }
+    </script>
+</body>
+</html>
