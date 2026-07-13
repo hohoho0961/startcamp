@@ -564,8 +564,15 @@
             fb.classList.remove('hidden');
             fb.innerText = isCorrect ? (document.documentElement.lang === 'ko' ? "정답입니다! 🎉" : "Correct! 🎉") : (document.documentElement.lang === 'ko' ? "다시 도전해보세요! 🏃" : "Try again! 🏃");
             fb.style.color = isCorrect ? "#D4FF00" : "#ff6b6b";
-            if(isCorrect) setTimeout(() => { currentQ = (currentQ + 1) % quizData.length; loadQuiz(); fb.classList.add('hidden'); }, 1500);
-        }
+            if(isCorrect) {
+        setTimeout(() => { 
+            // 랜덤 인덱스 선택 로직
+            currentQ = Math.floor(Math.random() * quizData.length);
+            loadQuiz(); 
+            fb.classList.add('hidden'); 
+        }, 1500);
+    }
+}
 
         function toggleLang() {
             document.documentElement.lang = document.documentElement.lang === 'ko' ? 'en' : 'ko';
