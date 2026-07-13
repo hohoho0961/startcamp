@@ -278,6 +278,20 @@
         </div>
     </section>
 
+    <!-- Quiz Section -->
+    <section id="quiz" class="py-20 px-6 relative z-10 bg-white/5 backdrop-blur-md border-y border-white/10">
+        <div class="max-w-2xl mx-auto text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-8 text-[#D4FF00]">
+                <span class="lang-ko">러닝 스피드 퀴즈</span><span class="lang-en">Running Speed Quiz</span>
+            </h2>
+            <div id="quiz-container" class="bg-[#1a1a1a] p-8 rounded-2xl border border-white/10">
+                <div id="question" class="text-xl mb-6 font-semibold"></div>
+                <div id="options" class="grid gap-3"></div>
+                <div id="feedback" class="mt-4 font-bold hidden"></div>
+            </div>
+        </div>
+    </section>
+
     <!-- Footer -->
     <footer class="bg-[#121212] border-t border-white/10 py-10 text-center relative z-10">
         <p class="text-white/40 text-xs md:text-sm font-medium">
@@ -483,6 +497,59 @@
 
         initParticles();
         animateParticles();
+
+        // Quiz Data
+        const quizData = [
+            {
+                ko: "러닝 전 부상을 방지하기 위해 꼭 해야 하는 것은?",
+                en: "What should you do to prevent injuries before running?",
+                options: [
+                    { t: { ko: "워밍업", en: "Warm-up" }, correct: true },
+                    { t: { ko: "전력 질주", en: "Sprinting" }, correct: false }
+                ]
+            },
+            {
+                ko: "러닝 중 호흡이 너무 가쁘다면 어떻게 할까요?",
+                en: "What should you do if you are out of breath while running?",
+                options: [
+                    { t: { ko: "걷기", en: "Walk" }, correct: true },
+                    { t: { ko: "더 빨리 뛰기", en: "Run faster" }, correct: false }
+                ]
+            }
+        ];
+
+        let currentQ = 0;
+
+        function loadQuiz() {
+            const q = quizData[currentQ];
+            const isKo = document.documentElement.lang === 'ko';
+            document.getElementById('question').innerText = isKo ? q.ko : q.en;
+            const optDiv = document.getElementById('options');
+            optDiv.innerHTML = '';
+            q.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = "w-full py-3 bg-white/5 hover:bg-[#D4FF00] hover:text-[#121212] transition-colors rounded-lg font-bold";
+                btn.innerText = isKo ? opt.t.ko : opt.t.en;
+                btn.onclick = () => check(opt.correct);
+                optDiv.appendChild(btn);
+            });
+        }
+
+        function check(isCorrect) {
+            const fb = document.getElementById('feedback');
+            fb.classList.remove('hidden');
+            fb.innerText = isCorrect ? (document.documentElement.lang === 'ko' ? "정답입니다! 🎉" : "Correct! 🎉") : (document.documentElement.lang === 'ko' ? "다시 도전해보세요! 🏃" : "Try again! 🏃");
+            fb.style.color = isCorrect ? "#D4FF00" : "#ff6b6b";
+            if(isCorrect) setTimeout(() => { currentQ = (currentQ + 1) % quizData.length; loadQuiz(); fb.classList.add('hidden'); }, 1500);
+        }
+
+        function toggleLang() {
+            document.documentElement.lang = document.documentElement.lang === 'ko' ? 'en' : 'ko';
+            document.getElementById('lang-text').innerText = document.documentElement.lang === 'ko' ? 'EN' : 'KO';
+            loadQuiz();
+        }
+        loadQuiz();
+        
     </script>
 </body>
 </html>
